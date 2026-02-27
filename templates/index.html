@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm p-4 mt-5">
+      <h2 class="mb-3 text-center">Search the weather</h2>
+      <form action="/weather" method="POST">
+        <div class="input-group">
+          <input type="text" name="city" class="form-control" placeholder="Enter a city..." required>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
