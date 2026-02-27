@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    {% if error %}
+    <div class="alert alert-danger mt-4">{{ error }}</div>
+    {% endif %}
+    {% if data %}
+    <div class="card shadow mt-4 p-4 text-center">
+      <h2>{{ data.city }}, {{ data.country }}</h2>
+      <img src="https://openweathermap.org/img/wn/{{ data.icon }}@2x.png" alt="icon">
+      <h1 class="display-4 fw-bold">{{ data.temp }}&deg;C</h1>
+      <p class="lead">{{ data.description }}</p>
+      <div class="d-flex justify-content-around mt-3">
+        <span>&#129790; Feels like {{ data.feels_like }}&deg;C</span>
+        <span>&#128167; Humidity {{ data.humidity }}%</span>
+      </div>
+    </div>
+    {% endif %}
+    <div class="text-center mt-3">
+      <a href="/" class="btn btn-outline-secondary">Search again</a>
+      <a href="/history" class="btn btn-outline-primary ms-2">View history</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
