@@ -37,7 +37,7 @@ def weather():
         elif resp.status_code == 404:
             error = f"City '{city}' not found."
         else:
-            error = "Could not fetch weather. Try again."
+            error = "Could not fetch weather, try again."
     return render_template("result.html", data=data, error=error, city=city)
 
 if __name__ == "__main__":
